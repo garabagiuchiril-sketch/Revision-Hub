@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RevisionHub</title>
+<style>
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#718096;--line:#e7ebf2;--blue:#5268e8;--blue2:#edf0ff;--purple:#8b5cf6;--green:#169b72;--shadow:0 8px 28px rgba(30,45,90,.06)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}.sidebar{width:245px;background:#fff;border-right:1px solid var(--line);padding:26px 16px;position:fixed;inset:0 auto 0 0;display:flex;flex-direction:column;z-index:3}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px;font-weight:800;font-size:20px;letter-spacing:-.5px}.logo{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,#5369ed,#9b6af5);display:grid;place-items:center;color:white;font-size:19px}
+.navlabel{color:#a0a9b8;font-size:10px;font-weight:800;letter-spacing:1.2px;padding:10px 12px 7px}.nav{display:flex;flex-direction:column;gap:5px}.nav button{background:transparent;text-align:left;padding:11px 12px;border-radius:10px;color:#657187;font-weight:600;display:flex;gap:12px;align-items:center}.nav button.active,.nav button:hover{background:var(--blue2);color:var(--blue)}.nav .ico{width:19px;text-align:center;font-size:17px}.sidebottom{margin-top:auto;padding:12px;background:#f7f8fc;border:1px solid var(--line);border-radius:13px;font-size:12px;color:var(--muted)}
+main{margin-left:245px;width:calc(100% - 245px);padding:30px 38px 60px;max-width:1500px}.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:30px}.crumb{font-size:13px;color:var(--muted)}.profile{width:38px;height:38px;border-radius:50%;background:#e9eaff;color:var(--blue);display:grid;place-items:center;font-weight:800}
+h1{font-size:29px;letter-spacing:-.8px;margin:0 0 6px}h2{font-size:19px;margin:0 0 14px;letter-spacing:-.3px}h3{font-size:15px;margin:0 0 8px}.sub{color:var(--muted);margin:0}.section{display:none}.section.active{display:block}.hero{background:linear-gradient(110deg,#5268e8,#8065e9);border-radius:20px;padding:28px 30px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px;box-shadow:var(--shadow);margin:24px 0}.hero h2{font-size:23px;margin:0 0 7px}.hero p{margin:0;color:#e8eaff}.hero .spark{font-size:56px;opacity:.9}.btn{background:var(--blue);color:white;padding:10px 15px;border-radius:10px;font-weight:700}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#f0f2f8;color:#46516a}.btn.white{background:white;color:var(--blue)}.btn.small{padding:7px 11px;font-size:13px}.btn.ghost{background:transparent;color:var(--blue);padding:7px 4px}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px;margin:20px 0 28px}.stat,.panel,.resource{background:var(--panel);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.stat{padding:17px}.stat-top{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:700}.stat-num{font-size:27px;font-weight:800;margin-top:7px}.stat-icon{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:#f0f1ff;color:var(--blue);font-size:17px}.panel{padding:21px;margin:18px 0}.quickgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.quick{border:1px solid var(--line);border-radius:13px;padding:17px;display:flex;gap:13px;align-items:center;background:#fff;text-align:left}.quick:hover{border-color:#bdc5ff;background:#fafaff}.quick .qicon{width:42px;height:42px;border-radius:12px;background:#f0f1ff;display:grid;place-items:center;font-size:20px}.quick p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.between{display:flex;justify-content:space-between;align-items:center;gap:12px}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe4ee;border-radius:10px;padding:11px 12px;background:#fff;outline:none}.field textarea{min-height:105px;resize:vertical}.field input:focus,.field textarea:focus{border-color:#8795ff;box-shadow:0 0 0 3px #eef0ff}.muted{color:var(--muted);font-size:13px}.uploadbox{border:2px dashed #cbd2e4;border-radius:15px;padding:28px;text-align:center;background:#fafbff}.uploadbox .big{font-size:35px}.previews{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.preview{width:112px;height:100px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}.filechip{background:#f2f4fa;padding:8px 10px;border-radius:8px;font-size:12px}
+.resource-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}.resource{padding:16px}.tag{display:inline-block;background:#f0f1ff;color:#5868d9;padding:4px 8px;border-radius:7px;font-size:11px;font-weight:800;margin-bottom:10px}.resource p{font-size:13px;color:var(--muted);margin:5px 0 13px}.empty{padding:25px;text-align:center;color:var(--muted);border:1px dashed #d7dce8;border-radius:12px}
+.flashcard{max-width:650px;min-height:235px;margin:18px auto;background:linear-gradient(145deg,#fff,#f5f6ff);border:1px solid #dfe3f4;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px;box-shadow:var(--shadow);cursor:pointer}.flashcard .face{font-size:23px;font-weight:750}.flashcard .hint{font-size:12px;color:var(--muted);margin-top:14px}.center{text-align:center}.progress{height:7px;background:#edf0f5;border-radius:10px;overflow:hidden}.progress span{display:block;height:100%;background:var(--blue);width:0}.answer{display:block;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:10px;background:white;margin:8px 0}.answer:hover{border-color:#9ca9ff}.answer.chosen{border-color:var(--blue);background:#f1f3ff}.note{background:#fff8e8;border:1px solid #f4e5b7;color:#80662a;border-radius:10px;padding:12px;font-size:13px;margin:12px 0}.toast{position:fixed;bottom:22px;right:22px;background:#1d2940;color:#fff;padding:12px 17px;border-radius:10px;box-shadow:var(--shadow);display:none;z-index:10}.hide{display:none!important}
+@media(max-width:950px){.sidebar{width:205px}main{margin-left:205px;width:calc(100% - 205px);padding:25px}.cards{grid-template-columns:repeat(2,1fr)}.resource-list{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.app{display:block}.sidebar{position:sticky;top:0;width:100%;height:auto;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 5px 9px}.navlabel,.sidebottom{display:none}.nav{flex-direction:row;overflow:auto}.nav button{white-space:nowrap;padding:8px 10px;font-size:12px}.nav .ico{display:none}main{margin:0;width:100%;padding:20px 15px 45px}.topbar{margin-bottom:20px}.hero{padding:20px}.hero .spark{display:none}.quickgrid{grid-template-columns:1fr}.cards{gap:9px}.stat{padding:13px}.stat-num{font-size:23px}.resource-list{grid-template-columns:1fr}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">✦</div>RevisionHub</div>
+ <div class="navlabel">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</button>
+  <button data-page="upload"><span class="ico">＋</span>Upload notes</button>
+  <button data-page="flashcards"><span class="ico">▤</span>Flashcards</button>
+  <button data-page="tests"><span class="ico">✓</span>Mini tests</button>
+  <button data-page="sheets"><span class="ico">▧</span>Revision sheets</button>
+  <button data-page="library"><span class="ico">▣</span>My revision</button>
+ </nav>
+ <div class="navlabel" style="margin-top:20px">PREFERENCES</div>
+ <nav class="nav"><button data-page="settings"><span class="ico">⚙</span>Settings & AI setup</button></nav>
+ <div class="sidebottom">Your revision space, all in one place.<br><b>Made for focused learning.</b></div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb">Workspace / <span id="crumbName">Dashboard</span></div><button class="profile" id="profileBadge" onclick="openProfiles()" title="Switch profile">R</button></div>
+
+ <section class="section active" id="dashboard">
+  <h1>Good to see you! 👋</h1><p class="sub">Ready to make some revision progress?</p>
+  <div class="hero"><div><h2>Small steps. Big progress.</h2><p>Turn your notes into revision resources and learn at your own pace.</p><div style="margin-top:18px"><button class="btn white" onclick="go('upload')">Upload revision notes →</button></div></div><div class="spark">✦</div></div>
+  <div class="cards">
+   <div class="stat"><div class="stat-top"><span>Flashcards</span><span class="stat-icon">▤</span></div><div class="stat-num" id="countCards">0</div><div class="muted">Saved cards</div></div>
+   <div class="stat"><div class="stat-top"><span>Mini tests</span><span class="stat-icon">✓</span></div><div class="stat-num" id="countTests">0</div><div class="muted">Created tests</div></div>
+   <div class="stat"><div class="stat-top"><span>Revision sheets</span><span class="stat-icon">▧</span></div><div class="stat-num" id="countSheets">0</div><div class="muted">Saved sheets</div></div>
+   <div class="stat"><div class="stat-top"><span>Subjects</span><span class="stat-icon">◈</span></div><div class="stat-num" id="countSubjects">0</div><div class="muted">Subjects in your library</div></div>
+  </div>
+  <div class="panel"><h2>Quick create</h2><div class="quickgrid">
+   <button class="quick" onclick="go('flashcards')"><span class="qicon">▤</span><span><b>Flashcards</b><p>Practise key facts</p></span></button>
+   <button class="quick" onclick="go('tests')"><span class="qicon">✓</span><span><b>Mini test</b><p>Check what you know</p></span></button>
+   <button class="quick" onclick="go('sheets')"><span class="qicon">▧</span><span><b>Revision sheet</b><p>Organise your notes</p></span></button>
+  </div></div>
+  <div class="panel"><div class="between"><h2>Recently saved</h2><button class="btn ghost" onclick="go('library')">View all →</button></div><div id="recentList" class="empty">Your saved revision resources will appear here.</div></div>
+ </section>
+
+ <section class="section" id="upload">
+  <h1>Upload your notes</h1><p class="sub">Add photos or documents to keep your revision together.</p>
+  <div class="panel">
+   <div class="uploadbox" id="dropzone"><div class="big">☁️</div><h2 style="margin:8px 0">Drop your files here</h2><p class="muted">or choose images and PDFs from your device</p><input id="files" type="file" accept="image/*,.pdf" multiple style="max-width:230px;margin-top:12px"></div>
+   <div id="previews" class="previews"></div>
+   <div class="field"><label>Subject</label><input id="uploadSubject" placeholder="e.g. Science, Mandarin, Geography"></div>
+   <div class="field"><label>Topic (optional)</label><input id="uploadTopic" placeholder="e.g. Food chains"></div>
+   <div class="field"><label>Paste or type your notes (optional)</label><textarea id="notesText" placeholder="You can type or paste your notes here. This text can be used to create practice resources."></textarea></div>
+   <div class="note">This starter version stores your typed notes and resources in this browser. Image previews are temporary and aren't automatically read by AI yet.</div>
+   <button class="btn" onclick="saveNotes()">Save notes to My Revision</button><div class="panel"><h2>Create with ChatGPT</h2><p class="muted">No API required. Choose a resource, copy the prompt, open ChatGPT and attach your notes or photos. Copy its JSON response back here. Check generated answers for mistakes.</p><div class="field"><label>Resource type</label><select id="importType"><option value="flashcards">Flashcards</option><option value="quiz">Mini test</option><option value="sheet">Revision sheet</option></select></div><div class="row"><button class="btn" onclick="copyPrompt()">Copy prompt</button><a class="btn secondary" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">Open ChatGPT</a></div><div class="field"><label>Prompt (copy manually if needed)</label><textarea id="promptText" readonly></textarea></div><div class="field"><label>Paste ChatGPT's JSON response</label><textarea id="importJSON" placeholder="Paste the generated JSON here"></textarea></div><button class="btn" onclick="importChatGPT()">Import revision materials</button><p id="importStatus" role="status"></p></div><div class="panel"><h2>Generate with AI</h2><p class="muted">Typed notes only. Avoid personal information.</p><div class="row"><button class="btn aiGen" onclick="generateAI('flashcards')">Generate flashcards</button><button class="btn aiGen" onclick="generateAI('quiz')">Generate mini test</button><button class="btn aiGen" onclick="generateAI('sheet')">Generate revision sheet</button></div><p id="genStatus" role="status"></p></div>
+  </div>
+ </section>
+
+ <section class="section" id="flashcards">
+  <div class="between"><div><h1>Flashcards</h1><p class="sub">Create cards and tap to reveal the answer.</p></div><button class="btn" onclick="document.getElementById('cardForm').classList.toggle('hide')">＋ New card</button></div>
+  <div class="panel hide" id="cardForm"><h2>Create a flashcard</h2><div class="field"><label>Subject</label><input id="cardSubject" placeholder="e.g. Biology"></div><div class="field"><label>Question / front</label><input id="cardQ" placeholder="What is photosynthesis?"></div><div class="field"><label>Answer / back</label><textarea id="cardA" placeholder="The process plants use to make glucose..."></textarea></div><button class="btn" onclick="addCard()">Save flashcard</button></div>
+  <div id="cardArea" class="panel center"><div class="empty">No flashcards yet. Create your first one above.</div></div>
+ </section>
+
+ <section class="section" id="tests">
+  <div class="between"><div><h1>Mini tests</h1><p class="sub">Make a quick quiz to check your understanding.</p></div><button class="btn" onclick="document.getElementById('testForm').classList.toggle('hide')">＋ New question</button></div>
+  <div class="panel hide" id="testForm"><h2>Add a multiple-choice question</h2><div class="field"><label>Subject</label><input id="testSubject" placeholder="e.g. Geography"></div><div class="field"><label>Question</label><input id="testQ" placeholder="Which layer of Earth is liquid?"></div><div class="field"><label>Answer option A</label><input id="opt0"></div><div class="field"><label>Answer option B</label><input id="opt1"></div><div class="field"><label>Answer option C</label><input id="opt2"></div><div class="field"><label>Answer option D</label><input id="opt3"></div><div class="field"><label>Correct answer</label><select id="correct"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><button class="btn" onclick="addQuestion()">Save question</button></div>
+  <div class="panel"><h2>Question images</h2><p class="muted">After importing a test, attach a photo or diagram to any question below. Images stay in this browser.</p><div id="imageEditor"></div></div><div id="testArea" class="panel"><div class="empty">Add questions to build your own mini test.</div></div>
+ </section>
+
+ <section class="section" id="sheets">
+  <div class="between"><div><h1>Revision sheets</h1><p class="sub">Turn your notes into a neat, printable page.</p></div><button class="btn" onclick="document.getElementById('sheetForm').classList.toggle('hide')">＋ New sheet</button></div>
+  <div class="panel hide" id="sheetForm"><h2>Create a revision sheet</h2><div class="field"><label>Title</label><input id="sheetTitle" placeholder="e.g. The particle model"></div><div class="field"><label>Subject</label><input id="sheetSubject" placeholder="e.g. Science"></div><div class="field"><label>Revision content</label><textarea id="sheetBody" placeholder="Add headings, key facts, definitions and examples..."></textarea></div><button class="btn" onclick="addSheet()">Save sheet</button></div>
+  <div id="sheetArea" class="resource-list"><div class="empty">No revision sheets yet.</div></div>
+ </section>
+
+ <section class="section" id="library">
+  <h1>My Revision</h1><p class="sub">Everything you've created, in one place.</p>
+  <div class="row" style="margin:18px 0"><button class="btn small secondary" onclick="renderLibrary('all')">All</button><button class="btn small secondary" onclick="renderLibrary('notes')">Notes</button><button class="btn small secondary" onclick="renderLibrary('cards')">Flashcards</button><button class="btn small secondary" onclick="renderLibrary('tests')">Tests</button><button class="btn small secondary" onclick="renderLibrary('sheets')">Sheets</button></div>
+  <div id="libraryArea" class="resource-list"></div>
+ </section>
+
+ <section class="section" id="settings">
+  <h1>Settings & AI setup</h1><p class="sub">RevisionHub is designed so an AI provider can be connected later.</p>
+  <div class="panel"><h2>AI connection</h2><p>Use a trusted HTTPS backend configured by an adult or developer. Never paste an API key here.</p><div class="field"><label>Backend URL</label><input id="backend" type="url" placeholder="https://your-backend.example"></div><button class="btn" onclick="saveBackend()">Save settings</button> <button class="btn secondary" onclick="testBackend()">Test connection</button><p id="aiStatus" role="status">Not tested</p></div>
+  <div class="panel"><h2>Your data</h2><p class="muted">Your saved resources are stored in this browser on this device.</p><button class="btn secondary" onclick="exportData()">Back up current profile</button> <button class="btn secondary" onclick="document.getElementById('restoreFile').click()">Restore backup</button><input type="file" id="restoreFile" accept=".json,application/json" hidden onchange="restoreProfile(this)"> <button class="btn secondary" onclick="openProfiles()">Switch profile</button> <button class="btn secondary" onclick="if(confirm('Delete all saved RevisionHub data from this browser?')){localStorage.removeItem(KEY);location.reload()}">Delete all data</button></div>
+  <div class="panel"><h2>About RevisionHub</h2><p class="muted">A simple, private revision workspace. Manual tools work offline. AI sends typed notes to your configured backend after confirmation.</p></div>
+ </section>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<div id="profileOverlay" style="position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto;padding:40px 20px">
+<div style="max-width:640px;margin:5vh auto"><div class="brand"><div class="logo">✦</div>RevisionHub</div><h1>Who's revising?</h1><p class="sub">Choose your local profile. Profiles are not password protected.</p><div id="profileList" class="panel"></div><div class="panel"><h2>Create a profile</h2><div class="field"><label>Display name</label><input id="newProfileName" maxlength="40" placeholder="Your nickname"></div><div class="field"><label>Profile colour</label><select id="newProfileColor"><option value="#5268e8">Blue</option><option value="#8b5cf6">Purple</option><option value="#169b72">Green</option><option value="#d97706">Orange</option></select></div><button class="btn" onclick="createProfile()">Create profile</button></div></div></div>
+<script>
+let KEY='revisionhub_v1';
+let db=JSON.parse(localStorage.getItem(KEY)||'{"notes":[],"cards":[],"questions":[],"sheets":[]}');
+let tempFiles=[],cardIndex=0,cardBack=false,quizIndex=0,quizScore=0,quizAnswers=[];
+function save(){localStorage.setItem(KEY,JSON.stringify(db));updateStats();renderRecent();renderCards();renderTests();renderSheets();renderLibrary('all')}
+function msg(t){let x=document.getElementById('toast');x.textContent=t;x.style.display='block';setTimeout(()=>x.style.display='none',2400)}
+function go(page){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumbName').textContent=({dashboard:'Dashboard',upload:'Upload notes',flashcards:'Flashcards',tests:'Mini tests',sheets:'Revision sheets',library:'My revision',settings:'Settings'})[page];if(page==='library')renderLibrary('all');window.scrollTo(0,0)}
+document.querySelectorAll('.nav button[data-page]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function updateStats(){document.getElementById('countCards').textContent=db.cards.length;document.getElementById('countTests').textContent=db.questions.length?1:0;document.getElementById('countSheets').textContent=db.sheets.length;document.getElementById('countSubjects').textContent=new Set([...db.notes,...db.cards,...db.questions,...db.sheets].map(x=>x.subject).filter(Boolean)).size}
+function renderRecent(){let all=[...db.sheets.map(x=>({...x,type:'Revision sheet'})),...db.notes.map(x=>({...x,type:'Notes'})),...db.cards.map(x=>({...x,title:x.q,type:'Flashcard'}))].slice(-4).reverse();document.getElementById('recentList').innerHTML=all.length?all.map(x=>`<div class="between" style="padding:9px 0;border-bottom:1px solid var(--line)"><span><b>${esc(x.title||x.q||'Untitled')}</b><br><span class="muted">${esc(x.subject||'General')} · ${x.type}</span></span></div>`).join(''):'Your saved revision resources will appear here.'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+document.getElementById('files').addEventListener('change',e=>{tempFiles=[...e.target.files];showPreviews()});
+function showPreviews(){let p=document.getElementById('previews');p.innerHTML='';tempFiles.forEach(f=>{if(f.type.startsWith('image/')){let im=document.createElement('img');im.className='preview';im.src=URL.createObjectURL(f);p.appendChild(im)}else{let d=document.createElement('span');d.className='filechip';d.textContent='📄 '+f.name;p.appendChild(d)}})}
+function saveNotes(){let subject=document.getElementById('uploadSubject').value.trim()||'General',topic=document.getElementById('uploadTopic').value.trim()||'Revision notes',text=document.getElementById('notesText').value.trim();if(!text&&!tempFiles.length){msg('Add some notes or choose a file first.');return}db.notes.push({id:Date.now(),subject,title:topic,text,files:tempFiles.map(f=>f.name),date:new Date().toLocaleDateString()});save();tempFiles=[];document.getElementById('files').value='';document.getElementById('previews').innerHTML='';document.getElementById('notesText').value='';msg('Notes saved to My Revision.')}
+function addCard(){let subject=val('cardSubject'),q=val('cardQ'),a=val('cardA');if(!q||!a){msg('Add both a question and an answer.');return}db.cards.push({id:Date.now(),subject:subject||'General',q,a});['cardSubject','cardQ','cardA'].forEach(x=>document.getElementById(x).value='');document.getElementById('cardForm').classList.add('hide');save();msg('Flashcard saved!')}
+function val(id){return document.getElementById(id).value.trim()}
+function renderCards(){let area=document.getElementById('cardArea');if(!db.cards.length){area.innerHTML='<div class="empty">No flashcards yet. Create your first one above.</div>';return}cardIndex=Math.min(cardIndex,db.cards.length-1);let c=db.cards[cardIndex];area.innerHTML=`<div class="muted">${cardIndex+1} of ${db.cards.length} · ${esc(c.subject)}</div><div class="flashcard" onclick="flipCard()"><div><div class="face">${esc(cardBack?c.a:c.q)}</div><div class="hint">Tap card to ${cardBack?'see question':'reveal answer'}</div></div></div><div class="row" style="justify-content:center"><button class="btn secondary" onclick="prevCard()">← Previous</button><button class="btn" onclick="flipCard()">Flip card</button><button class="btn secondary" onclick="nextCard()">Next →</button></div><div class="center" style="margin-top:12px"><button class="btn ghost" onclick="deleteCard(${c.id})">Delete this card</button></div>`}
+function flipCard(){cardBack=!cardBack;renderCards()}function nextCard(){cardIndex=(cardIndex+1)%db.cards.length;cardBack=false;renderCards()}function prevCard(){cardIndex=(cardIndex-1+db.cards.length)%db.cards.length;cardBack=false;renderCards()}function deleteCard(id){db.cards=db.cards.filter(x=>x.id!==id);save()}
+function addQuestion(){let subject=val('testSubject'),q=val('testQ'),opts=[0,1,2,3].map(i=>val('opt'+i)),correct=+val('correct');if(!q||opts.some(x=>!x)){msg('Fill in the question and all four options.');return}db.questions.push({id:Date.now(),subject:subject||'General',q,opts,correct});['testSubject','testQ','opt0','opt1','opt2','opt3'].forEach(x=>document.getElementById(x).value='');document.getElementById('testForm').classList.add('hide');save();msg('Question added!')}
+function renderTests(){renderImageEditor();let a=document.getElementById('testArea');if(!db.questions.length){a.innerHTML='<div class="empty">Add questions to build your own mini test.</div>';return}a.innerHTML=`<h2>Your question bank</h2><p class="muted">${db.questions.length} questions saved</p><button class="btn" onclick="startQuiz()">Start mini test</button><div style="margin-top:14px">${db.questions.map(q=>`<div class="between" style="padding:10px 0;border-top:1px solid var(--line)"><span>${esc(q.q)} <span class="muted">· ${esc(q.subject)}</span></span><button class="btn ghost" onclick="deleteQuestion(${q.id})">Delete</button></div>`).join('')}</div>`}
+function deleteQuestion(id){db.questions=db.questions.filter(x=>x.id!==id);save()}
+function startQuiz(){quizIndex=0;quizScore=0;quizAnswers=[];showQuestion()}
+function showQuestion(){let a=document.getElementById('testArea');if(quizIndex>=db.questions.length){a.innerHTML=`<div class="center"><div style="font-size:40px">🎉</div><h2>Test complete!</h2><div style="font-size:32px;font-weight:800;color:var(--blue)">${quizScore} / ${db.questions.length}</div><p class="muted">You got ${Math.round(quizScore/db.questions.length*100)}% correct.</p><button class="btn" onclick="renderTests()">Back to questions</button></div>`;return}let q=db.questions[quizIndex];a.innerHTML=`<div class="between"><span class="tag">QUESTION ${quizIndex+1} OF ${db.questions.length}</span><span class="muted">${quizScore} correct so far</span></div><div class="progress"><span style="width:${quizIndex/db.questions.length*100}%"></span></div><h2 style="margin-top:22px">${esc(q.q)}</h2>${questionImage(q)}${q.opts.map((o,i)=>`<button class="answer" onclick="answerQuestion(${i})">${'ABCD'[i]}. ${esc(o)}</button>`).join('')}<div id="feedback" class="muted"></div>`}
+function answerQuestion(i){let q=db.questions[quizIndex],buttons=document.querySelectorAll('.answer');buttons.forEach((b,j)=>{b.disabled=true;if(j===q.correct)b.style.borderColor='#169b72';if(j===i&&i!==q.correct)b.style.borderColor='#dc7777'});if(i===q.correct)quizScore++;document.getElementById('feedback').innerHTML=`<p><b>${i===q.correct?'Correct!':'Not quite.'}</b> Correct answer: ${'ABCD'[q.correct]}. ${esc(q.opts[q.correct])}</p>${q.explanation?`<p>${esc(q.explanation)}</p>`:''}<button class="btn" onclick="quizIndex++;showQuestion()">Continue →</button>`}
+function addSheet(){let title=val('sheetTitle'),subject=val('sheetSubject'),body=val('sheetBody');if(!title||!body){msg('Add a title and some content.');return}db.sheets.push({id:Date.now(),title,subject:subject||'General',body,date:new Date().toLocaleDateString()});['sheetTitle','sheetSubject','sheetBody'].forEach(x=>document.getElementById(x).value='');document.getElementById('sheetForm').classList.add('hide');save();msg('Revision sheet saved!')}
+function renderSheets(){let a=document.getElementById('sheetArea');a.innerHTML=db.sheets.length?db.sheets.map(s=>`<article class="resource"><span class="tag">${esc(s.subject)}</span><h3>${esc(s.title)}</h3><p>${esc(s.body.slice(0,120))}${s.body.length>120?'…':''}</p><div class="row"><button class="btn small" onclick="printSheet(${s.id})">Print</button><button class="btn small secondary" onclick="deleteSheet(${s.id})">Delete</button></div></article>`).join(''):'<div class="empty">No revision sheets yet.</div>'}
+function printSheet(id){let s=db.sheets.find(x=>x.id===id),w=window.open('','_blank');w.document.write(`<html><head><title>${esc(s.title)}</title><style>body{font:16px/1.6 Arial;padding:40px;max-width:800px;margin:auto}h1{color:#5268e8}pre{white-space:pre-wrap;font:inherit}</style></head><body><h1>${esc(s.title)}</h1><p>${esc(s.subject)}</p><pre>${esc(s.body)}</pre></body></html>`);w.document.close();w.print()}
+function deleteSheet(id){db.sheets=db.sheets.filter(x=>x.id!==id);save()}
+function renderLibrary(filter){let items=[];if(filter==='all'||filter==='notes')items.push(...db.notes.map(x=>({...x,type:'Notes',desc:x.text||x.files.join(', ')})));if(filter==='all'||filter==='cards')items.push(...db.cards.map(x=>({...x,type:'Flashcard',title:x.q,desc:x.a})));if(filter==='all'||filter==='tests')items.push(...db.questions.map(x=>({...x,type:'Test question',title:x.q,desc:x.opts.join(' · ')})));if(filter==='all'||filter==='sheets')items.push(...db.sheets.map(x=>({...x,type:'Revision sheet',desc:x.body})));let a=document.getElementById('libraryArea');a.innerHTML=items.length?items.reverse().map(x=>`<article class="resource"><span class="tag">${esc(x.type)}</span><h3>${esc(x.title||x.q||'Untitled')}</h3><p>${esc(x.subject||'General')} · ${esc((x.desc||'').slice(0,110))}</p></article>`).join(''):'<div class="empty">Nothing saved here yet.</div>'}
+function exportData(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='revisionhub-data.json';a.click();URL.revokeObjectURL(url)}
+updateStats();renderRecent();renderCards();renderTests();renderSheets();renderLibrary('all');
+
+const AIKEY='revisionhub_backend';
+document.getElementById('backend').value=localStorage.getItem(AIKEY)||'';
+function backendURL(raw){const u=new URL(raw);if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Use a valid HTTPS backend URL.');return u.href.replace(/\/+$/,'');}
+function saveBackend(){let el=document.getElementById('aiStatus');try{if(!val('backend')){localStorage.removeItem(AIKEY);el.textContent='Disconnected';return;}localStorage.setItem(AIKEY,backendURL(val('backend')));el.textContent='Saved — not tested';}catch(e){el.textContent=e.message;}}
+async function aiRequest(path,options={}){const base=backendURL(localStorage.getItem(AIKEY)||'');const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const r=await fetch(base+path,{...options,signal:c.signal,credentials:'omit',redirect:'error'});if(!r.ok)throw Error('HTTP '+r.status);return await r.json();}finally{clearTimeout(t);}}
+async function testBackend(){const el=document.getElementById('aiStatus');el.textContent='Testing…';try{const r=await aiRequest('/api/revision/health');if(r.status!=='ok')throw Error('Unexpected response');el.textContent='Backend reachable — generation not yet verified';}catch(e){el.textContent='Connection failed. Check URL, server and CORS.';}}
+let aiBusy=false;
+async function generateAI(type){
+const el=document.getElementById('genStatus'),notes=val('notesText'),subject=val('uploadSubject')||'General',topic=val('uploadTopic');
+if(aiBusy)return;if(!notes||notes.length>20000){el.textContent='Enter typed notes (up to 20,000 characters).';return;}
+let base;try{base=backendURL(localStorage.getItem(AIKEY)||'');}catch(e){el.textContent='Save a backend URL in Settings first.';return;}
+if(!confirm('Send typed notes, subject and topic to '+base+'?'))return;
+aiBusy=true;document.querySelectorAll('.aiGen').forEach(b=>b.disabled=true);el.textContent='Generating…';
+const valid=x=>typeof x==='string'&&x.trim().length>0&&x.length<=20000;
+let n=Date.now()*1000;const id=()=>++n;
+try{const r=await aiRequest('/api/revision/generate',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,subject,topic,notes})});
+if(type==='flashcards'){if(!Array.isArray(r.cards)||!r.cards.length||r.cards.length>50||!r.cards.every(c=>valid(c.question)&&valid(c.answer)))throw Error('Invalid flashcard response');cardIndex=db.cards.length;cardBack=false;db.cards.push(...r.cards.map(c=>({id:id(),subject,q:c.question,a:c.answer})));}
+else if(type==='quiz'){if(!Array.isArray(r.questions)||!r.questions.length||r.questions.length>50||!r.questions.every(q=>valid(q.question)&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(valid)&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4))throw Error('Invalid quiz response');db.questions.push(...r.questions.map(q=>({id:id(),subject,q:q.question,opts:q.options,correct:q.correctIndex})));}
+else{if(!valid(r.title)||!valid(r.content))throw Error('Invalid sheet response');db.sheets.push({id:id(),subject,title:r.title,body:r.content,date:new Date().toLocaleDateString()});}
+save();el.textContent='Saved. Check AI answers against your notes.';msg('AI resource saved — check for mistakes.');go({flashcards:'flashcards',quiz:'tests',sheet:'sheets'}[type]);
+}catch(e){el.textContent='Generation failed: '+e.message;}finally{aiBusy=false;document.querySelectorAll('.aiGen').forEach(b=>b.disabled=false);}}
+
+
+function makePrompt(){
+ const type=val('importType'),subject=val('uploadSubject')||'General',topic=val('uploadTopic');
+ const schema={flashcards:'{"cards":[{"question":"...","answer":"..."}]}',quiz:'{"questions":[{"question":"...","options":["A","B","C","D"],"correctIndex":0,"explanation":"Explain the correct answer briefly."}]}',sheet:'{"title":"...","content":"..."}'}[type];
+ return 'Create '+({flashcards:'10 flashcards',quiz:'10 multiple-choice questions',sheet:'a clear revision sheet'}[type])+' based on the notes or photos I provide. Subject: '+subject+'. Topic: '+topic+'. Use only supported facts, age-appropriate language, and clear explanations. Return only valid JSON matching this schema: '+schema+'. For quizzes, correctIndex is zero-based (0–3). If no notes are provided, ask for them first. Do not include personal information.\n\nTyped notes:\n'+val('notesText');
+}
+function refreshPrompt(){document.getElementById('promptText').value=makePrompt();}
+['importType','uploadSubject','uploadTopic','notesText'].forEach(id=>document.getElementById(id).addEventListener('input',refreshPrompt));
+refreshPrompt();
+async function copyPrompt(){refreshPrompt();const el=document.getElementById('promptText');el.select();try{await navigator.clipboard.writeText(el.value);msg('Prompt copied!');}catch(e){msg('Select and copy the prompt with Command+C.');}}
+function importChatGPT(){
+ const el=document.getElementById('importStatus'),type=val('importType'),subject=val('uploadSubject')||'General';
+ const valid=x=>typeof x==='string'&&x.trim().length>0&&x.length<=20000;
+ try{
+ let raw=val('importJSON');if(raw.length>500000)throw Error('Response too large.');
+ raw=raw.replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'');
+ const r=JSON.parse(raw);let n=Date.now()*1000;const id=()=>++n;
+ let key,items;
+ if(type==='flashcards'){if(!Array.isArray(r.cards)||!r.cards.length||r.cards.length>50||!r.cards.every(c=>c&&valid(c.question)&&valid(c.answer)))throw Error('Expected a cards array with question and answer.');key='cards';items=r.cards.map(c=>({id:id(),subject,q:c.question,a:c.answer}));}
+ else if(type==='quiz'){if(!Array.isArray(r.questions)||!r.questions.length||r.questions.length>50||!r.questions.every(q=>q&&valid(q.question)&&Array.isArray(q.options)&&q.options.length===4&&q.options.every(valid)&&Number.isInteger(q.correctIndex)&&q.correctIndex>=0&&q.correctIndex<4))throw Error('Expected questions with four options and correctIndex 0–3.');key='questions';items=r.questions.map(q=>({id:id(),subject,q:q.question,opts:q.options,correct:q.correctIndex,explanation:typeof q.explanation==='string'?q.explanation.slice(0,2000):''}));}
+ else{if(!valid(r.title)||!valid(r.content))throw Error('Expected title and content.');key='sheets';items=[{id:id(),subject,title:r.title,body:r.content,date:new Date().toLocaleDateString()}];}
+ const old=db[key];db[key]=old.concat(items);try{save();}catch(e){db[key]=old;throw e;}
+ if(type==='flashcards'){cardIndex=old.length;cardBack=false;renderCards();}
+ document.getElementById('importJSON').value='';el.textContent='Imported '+items.length+' successfully.';msg('Imported! Check answers against your notes.');go({flashcards:'flashcards',quiz:'tests',sheet:'sheets'}[type]);
+ }catch(e){el.textContent='Import failed: '+e.message+' Copy the complete JSON response and try again.';}
+}
+
+
+function questionImage(q){
+ if(typeof q.image!=='string'||!/^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(q.image))return '';
+ return `<img src="${q.image}" alt="Diagram or photo for this question" style="display:block;max-width:100%;max-height:320px;object-fit:contain;margin:12px auto;border-radius:12px">`;
+}
+function renderImageEditor(){
+ const el=document.getElementById('imageEditor');if(!el)return;
+ el.replaceChildren();
+ db.questions.forEach(q=>{
+ const row=document.createElement('div');row.className='field';
+ const label=document.createElement('label');label.textContent=q.q;row.append(label);
+ const input=document.createElement('input');input.type='file';input.accept='image/png,image/jpeg,image/webp';
+ input.onchange=async()=>{
+ const file=input.files[0];if(!file)return;
+ if(!['image/png','image/jpeg','image/webp'].includes(file.type)||file.size>10000000){msg('Choose a PNG, JPEG or WebP under 10 MB.');return;}
+ const url=URL.createObjectURL(file);
+ try{const img=new Image();img.src=url;await img.decode();
+ const scale=Math.min(1,1000/Math.max(img.width,img.height)),canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+ const old=q.image;q.image=canvas.toDataURL('image/jpeg',0.75);try{save();msg('Question image saved');}catch(e){q.image=old;msg('Browser storage is full.');}
+ }catch(e){msg('Could not read this image.');}finally{URL.revokeObjectURL(url);}
+ };
+ row.append(input);
+ if(q.image){const preview=document.createElement('div');preview.innerHTML=questionImage(q);row.append(preview);const remove=document.createElement('button');remove.className='btn secondary small';remove.textContent='Remove image';remove.onclick=()=>{delete q.image;save();};row.append(remove);}
+ el.append(row);
+ });
+ if(!db.questions.length)el.textContent='Import or create a mini test first.';
+}
+
+
+const PROFILEKEY='revisionhub_profiles_v1';
+const emptyDB=()=>({notes:[],cards:[],questions:[],sheets:[]});
+let profiles;
+try{profiles=JSON.parse(localStorage.getItem(PROFILEKEY)||'null');}catch(e){profiles=null;}
+if(!Array.isArray(profiles)||!profiles.length){profiles=[{id:'legacy',name:'Guest',color:'#5268e8'}];localStorage.setItem(PROFILEKEY,JSON.stringify(profiles));}
+function openProfiles(){
+ const el=document.getElementById('profileList');el.replaceChildren();
+ profiles.forEach(profile=>{
+ const b=document.createElement('button');b.className='quick';b.style.width='100%';b.style.marginBottom='10px';
+ const icon=document.createElement('span');icon.className='qicon';icon.style.background=profile.color;icon.style.color='white';icon.textContent=profile.name.slice(0,1).toUpperCase();
+ const name=document.createElement('b');name.textContent=profile.name;b.append(icon,name);b.onclick=()=>chooseProfile(profile.id);el.append(b);
+ });
+ document.getElementById('profileOverlay').style.display='block';
+}
+function chooseProfile(id){
+ if(typeof aiBusy!=='undefined'&&aiBusy){msg('Wait for generation to finish before switching.');return;}
+ const profile=profiles.find(x=>x.id===id);if(!profile)return;
+ KEY=id==='legacy'?'revisionhub_v1':'revisionhub_profile_'+id;
+ try{db=JSON.parse(localStorage.getItem(KEY)||'null')||emptyDB();}catch(e){msg('Profile data could not be loaded.');return;}
+ cardIndex=0;cardBack=false;quizIndex=0;quizScore=0;quizAnswers=[];tempFiles=[];
+ document.querySelectorAll('main input:not([type=button]):not([type=submit]),main textarea').forEach(e=>{if(e.id!=='backend'&&e.type!=='file')e.value='';else if(e.type==='file')e.value='';});
+ document.getElementById('previews').replaceChildren();
+ if(typeof refreshPrompt==='function')refreshPrompt();
+ const badge=document.getElementById('profileBadge');badge.textContent=profile.name.slice(0,1).toUpperCase();badge.style.background=profile.color;badge.style.color='white';badge.title='Switch profile: '+profile.name;
+ document.getElementById('profileOverlay').style.display='none';
+ updateStats();renderRecent();renderCards();renderTests();renderSheets();renderLibrary('all');go('dashboard');
+}
+function createProfile(){
+ const name=val('newProfileName');if(!name){msg('Enter a display name.');return;}
+ if(profiles.some(p=>p.name.toLowerCase()===name.toLowerCase())){msg('Choose a different name.');return;}
+ const profile={id:Date.now().toString(36)+Math.random().toString(36).slice(2,8),name,color:val('newProfileColor')};
+ profiles.push(profile);try{localStorage.setItem(PROFILEKEY,JSON.stringify(profiles));}catch(e){profiles.pop();msg('Could not save profile.');return;}
+ document.getElementById('newProfileName').value='';chooseProfile(profile.id);
+}
+async function restoreProfile(input){
+ const f=input.files[0];input.value='';if(!f)return;
+ if(f.size>8000000){msg('Backup is too large.');return;}
+ try{
+ const x=JSON.parse(await f.text()),str=v=>typeof v==='string',id=v=>Number.isSafeInteger(v);
+ if(!x||!['notes','cards','questions','sheets'].every(k=>Array.isArray(x[k])&&x[k].length<=5000))throw Error();
+ if(!x.notes.every(v=>v&&id(v.id)&&str(v.subject)&&str(v.title)&&str(v.text)&&Array.isArray(v.files)&&v.files.every(str))||
+ !x.cards.every(v=>v&&id(v.id)&&str(v.subject)&&str(v.q)&&str(v.a))||
+ !x.questions.every(v=>v&&id(v.id)&&str(v.subject)&&str(v.q)&&Array.isArray(v.opts)&&v.opts.length===4&&v.opts.every(str)&&Number.isInteger(v.correct)&&v.correct>=0&&v.correct<4&&(!v.explanation||str(v.explanation)))||
+ !x.sheets.every(v=>v&&id(v.id)&&str(v.subject)&&str(v.title)&&str(v.body)))throw Error();
+ if(!confirm('Replace all revision materials in the current profile with this backup?'))return;
+ const old=db;db=x;try{save();}catch(e){db=old;throw e;}msg('Backup restored.');
+ }catch(e){msg('Could not restore this backup. Check the file and available storage.');}
+}
+openProfiles();
+
+</script>
+</body>
+</html>
